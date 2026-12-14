@@ -1,0 +1,74 @@
+#Maiin.py for learn functions
+t.listen()
+def for_move():
+    tim.forward(50)
+
+def back_move():
+    tim.backward(50)
+
+def left():
+    angle=tim.heading()
+    tim.setheading(angle+10)
+
+def right():
+    angle=tim.heading()
+    tim.setheading(angle-10)
+
+def clear():
+    tim.clear()
+    tim.penup()
+    tim.home()
+    tim.pendown()
+
+t.onkey(key="space",fun=for_move)
+
+t.onkey(key = "w",fun = for_move)
+t.onkey(key = "s",fun = back_move)
+t.onkey(key = "a",fun = left)
+t.onkey(key = "d",fun = right)
+t.onkey(key = "c", fun = clear)
+
+
+screen = t.Screen()
+screen.exitonclick()
+
+#Turtle_race.py
+
+import random
+from turtle import Turtle,Screen
+
+
+is_race_on = False
+screen = Screen()
+screen.setup(width=500, height=400)
+user_bet=screen.textinput(title="Make your bet", prompt="Which turtle will win thw race? Enter a color: ")
+colors = ["red","orange","yellow","green","blue","purple"]
+y=-100
+all_turtles = []
+for turtle_index in range(0,6):
+    tim=Turtle(shape = "turtle")
+    tim.color(colors[turtle_index])
+    tim.penup()
+    tim.goto(x=-240,y=y)
+    y+=40
+    tim.color(colors[turtle_index])
+    all_turtles.append(tim)
+
+if user_bet:
+    is_race_on = True
+
+while is_race_on:
+    for turtle in all_turtles:
+        if turtle.xcor()>230:
+            is_race_on = False
+            win_color = turtle.pencolor()
+            if win_color == user_bet:
+                print(f"you've won! The {win_color} turtle is winning the race!")
+            else:
+                print(f"you've lost! the {win_color} turtle is winning  the race!")
+
+
+        race_distance = random.randint(0, 10)
+        turtle.forward(race_distance)
+
+screen.exitonclick()
