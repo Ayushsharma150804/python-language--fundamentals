@@ -1,0 +1,16 @@
+#we can access the contents of txt files
+
+# file = open("my_file.txt","a")
+#
+# # content= (file.read())
+# # print(content)
+#
+# cont = file.write("\nhii")
+
+with open('../../Documents/my_file.txt') as file:   #.. is use for goto previous directory and this is known relative file path
+    content = file.read()
+    print(content)
+
+with open("/home/ayushs/Documents/my_file.txt",mode="a") as file: # this is absolute file path
+    file.write("\nhello")
+
