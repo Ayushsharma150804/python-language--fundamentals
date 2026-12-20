@@ -1,0 +1,299 @@
+#main.py
+
+  from snake import Snake
+from turtle import Screen
+import time
+from food import Food
+from scordboard import Scoreboard
+
+screen = Screen()
+screen.setup(width=600,height=600)
+screen.bgcolor("black")
+screen.title("My snake Game")
+screen.tracer(0)
+
+snake = Snake()
+food=Food()
+score = Scoreboard()
+
+screen.listen()
+screen.onkey(fun = snake.up,key = "Up")
+screen.onkey(fun = snake.down,key = "Down")
+screen.onkey(fun = snake.left,key = "Left")
+screen.onkey(fun = snake.right,key = "Right")
+
+game_is_on = True
+while game_is_on:
+    screen.update()
+    time.sleep(0.1)
+    snake.move()
+
+    #detect collision with food
+    if snake.head.distance(food) < 15:
+        food.restart()
+        score.increase_score()
+        snake.extend()
+
+    #direct collision with wall.
+    if snake.head.xcor() > 290 or snake.head.xcor() < -290 or snake.head.ycor() > 290 or snake.head.ycor() < -290:
+        game_is_on = False
+        score.game_over()
+
+    #detect collision with tail
+    for segment in snake.segments[1:]:
+        if snake.head.distance(segment)< 10:
+            game_is_on = False
+            score.game_over()
+
+#food.py
+
+from turtle import Turtle
+import random
+
+class Food(Turtle):
+    def __init__(self):
+        super().__init__()
+        self.shape("turtle")
+        self.penup()
+        self.shapesize(stretch_len=0.5,stretch_wid=0.5)
+        self.color("blue")
+        self.speed("fastest")
+        self.restart()
+
+
+    def restart(self):
+        random_x = random.randint(-280, 280)
+        random_y = random.randint(-280, 280)
+        self.goto(random_x, random_y)
+
+#inheritance.py
+
+#inherit the class in class :- inherit the attribute as well as methods
+class Animal:
+    def __init__(self):
+        self.num_eye =2
+
+    def breathe(self):
+        print("Inhale, exhale")
+
+class Fish(Animal):
+    def __init__(self):
+        super().__init__()   #inherit the all attributes from Animal class
+
+    def breathe(self):
+        super().breathe()      #inherit the Animal class breathe function in breathe function inside Fish class
+        print("dong this underwater.")
+
+    def swim(self):
+        print("moving in water")
+
+nemo = Fish()
+nemo.swim()
+nemo.breathe()
+
+#slicing
+
+piano_key = ["a","b","c","d","e","f"]
+piano_tuple=["do","re","mi","fa","so","lq","ti"]
+
+print(piano_key[2:5])
+print(piano_key[:2])
+print(piano_key[2:5:2])
+print(piano_key[::-1])
+print(piano_tuple[2:7])
+
+#scoreboard.py
+
+from turtle import Turtle
+ALIGNMENT = "center"
+FONT = ("Arial", 20, "normal")
+
+class Scoreboard(Turtle):
+
+    def __init__(self):
+        super().__init__()
+        self.score = 0
+        self.color("white")
+        self.penup()
+        self.hideturtle()
+        self.goto(0,270)
+        self.update_score()
+
+
+    def update_score(self):
+        self.write(f"Score: {self.score}", align=ALIGNMENT, font=FONT)
+
+    def game_over(self):
+        self.goto(0,0)
+        self.write("GAME OVER", align=ALIGNMENT, font=FONT)
+
+    def increase_score(self):
+        self.score += 1
+        self.clear()
+        self.update_score()
+
+
+#snake.py
+
+from turtle import Turtle
+MOVE_DISTANCE = 20
+UP=90
+DOWN=270
+LEFT=180
+RIGHT=0
+SIZE=[(0,0), (-20,0), (-40,0)]
+class Snake:
+
+    def __init__(self):
+        self.segments = []
+        self.create_snake()
+        self.head=self.segments[0]
+
+
+    def create_snake(self):
+        for position in SIZE:
+            self.add_segment(position)
+
+    def add_segment(self,position):
+            segment_1 = Turtle(shape="square")
+            segment_1.color("white")
+            segment_1.penup()
+            segment_1.goto(position)
+            self.segments.append(segment_1)
+
+
+    def reset(self):
+        for seg in self.segments:
+            seg.goto(1000,1000)
+        self.segments.clear()
+        self.create_snake()
+        self.head=self.segments[0]
+
+    def extend(self):
+        self.add_segment(self.segments[-1].position())
+
+
+    def move(self):
+            for seg_num in range(len(self.segments)-1,0,-1):
+                new_x = self.segments[seg_num-1].xcor()
+                new_y = self.segments[seg_num-1].ycor()
+                self.segments[seg_num].goto(new_x,new_y)
+            self.head.forward(MOVE_DISTANCE)
+
+    def up(self):
+        if self.head.heading() != DOWN:
+            self.head.setheading(90)
+
+    def down(self):
+        if self.head.heading() != UP:
+            self.head.setheading(270)
+
+    def left(self):
+        if self.head.heading() != RIGHT:
+            self.head.setheading(180)
+
+    def right(self):
+        if self.head.heading() != LEFT:
+            self.head.setheading(0)
+
+#update main.py
+
+from snake import Snake
+from turtle import Screen
+import time
+from food import Food
+from updated_scoreboard import Scoreboard
+
+screen = Screen()
+screen.setup(width=600,height=600)
+screen.bgcolor("black")
+screen.title("My snake Game")
+screen.tracer(0)
+
+snake = Snake()
+food=Food()
+score = Scoreboard()
+
+screen.listen()
+screen.onkey(fun = snake.up,key = "Up")
+screen.onkey(fun = snake.down,key = "Down")
+screen.onkey(fun = snake.left,key = "Left")
+screen.onkey(fun = snake.right,key = "Right")
+
+game_is_on = True
+while game_is_on:
+    screen.update()
+    time.sleep(0.1)
+    snake.move()
+
+    #detect collision with food
+    if snake.head.distance(food) < 15:
+        food.restart()
+        score.increase_score()
+        snake.extend()
+
+
+    #direct collision with wall.
+    if snake.head.xcor() > 290 or snake.head.xcor() < -290 or snake.head.ycor() > 290 or snake.head.ycor() < -290:
+
+        score.reset()
+        snake.reset()
+
+    #detect collision with tail
+    for segment in snake.segments[1:]:
+        if snake.head.distance(segment)< 10:
+            score.reset()
+            snake.reset()
+
+
+screen.exitonclick()
+
+screen.exitonclick()
+
+#update_scoreboard.py
+
+from turtle import Turtle
+ALIGNMENT = "center"
+
+
+
+FONT = ("Arial", 20, "normal")
+
+class Scoreboard(Turtle):
+
+    def __init__(self):
+        super().__init__()
+        self.score = 0
+        with open("data.txt") as data:
+            self.highest_score = int(data.read())
+        self.color("white")
+        self.penup()
+        self.hideturtle()
+        self.goto(0,270)
+        self.update_score()
+
+
+    def update_score(self):
+        self.clear()
+        self.write(f"Score: {self.score}, HIGHEST SCORE: {self.highest_score}", align=ALIGNMENT, font=FONT)
+
+    # def game_over(self):
+    #     self.goto(0,0)
+    #     self.write("GAME OVER", align=ALIGNMENT, font=FONT)
+
+    def reset(self):
+        if self.score > self.highest_score:
+            self.highest_score = self.score
+            with open("data.txt","w") as data:
+                data.write(str(self.highest_score))
+        self.score = 0
+        self.update_score()
+
+
+    def increase_score(self):
+        self.score += 1
+        self.update_score()
+
+
+              
+              
