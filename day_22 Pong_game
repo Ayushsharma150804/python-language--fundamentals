@@ -1,0 +1,149 @@
+#main.py
+
+from turtle import Screen, Turtle
+from paddle import Paddle
+from ball import Ball
+from scoreboard import Scoreboard
+import time
+
+screen = Screen()
+turtle = Turtle()
+screen.setup(width=800 , height=600)
+screen.bgcolor("black")
+screen.title("Pong")
+screen.tracer(0)
+
+y = 290
+while y>-290:
+    turtle.dot()
+    turtle.color("white")
+    turtle.hideturtle()
+    turtle.penup()
+    turtle.speed("fastest")
+    turtle.goto(0,y)
+    y -= 10
+
+
+
+
+paddle_r=Paddle((380,0))
+paddle_l = Paddle((-380,0))
+ball=Ball()
+scoreboard=Scoreboard()
+
+
+screen.listen()
+screen.onkey(fun=paddle_r.move_up,key="Up")
+screen.onkey(fun=paddle_r.move_down,key="Down")
+screen.onkey(fun=paddle_l.move_up,key="w")
+screen.onkey(fun=paddle_l.move_down,key="s")
+
+game_is_on = True
+while game_is_on:
+    time.sleep(ball.move_speed)
+    screen.update()
+    ball.move()
+    scoreboard.update_score()
+
+    #when collision with wall
+    if ball.ycor()>280 or ball.ycor()<-280:
+        ball.y_bounce()
+
+    if ball.distance(paddle_r) < 50 and ball.xcor() > 340 or ball.distance(paddle_l) < 50 and ball.xcor() < -340:
+        ball.x_bounce()
+
+    if ball.xcor()>400 :
+        scoreboard.l_increase()
+        ball.reset_ball()
+    if ball.xcor()<-400:
+        scoreboard.r_increase()
+        ball.reset_ball()
+
+  
+screen.exitonclick()
+
+#ball.py
+
+from turtle import Turtle
+
+
+class Ball(Turtle):
+    def __init__(self):
+        super().__init__()
+        self.color("White")
+        self.shape("circle")
+        self.penup()
+        self.move_x = 10
+        self.move_y = 10
+        self.move_speed = 0.1
+
+    def move(self):
+        new_x=self.xcor() + self.move_x
+        new_y=self.ycor() + self.move_y
+        self.goto(new_x,new_y)
+
+    def reset_ball(self):
+        self.move_speed = 0.1
+        self.goto(0,0)
+        self.move_x *= -1
+
+
+    def y_bounce(self):
+        self.move_y *= -1
+
+    def x_bounce(self):
+        self.move_x *= -1
+        self.move_speed *= 0.9
+
+
+
+#paddle.py
+
+from turtle import Turtle
+
+class Paddle(Turtle):
+    def __init__(self,position):
+        super().__init__()
+        self.shape("square")
+        self.color("white")
+        self.penup()
+        self.shapesize(stretch_wid=5, stretch_len=1)
+        self.goto(position)
+
+
+
+    def move_up(self):
+        new_y = self.ycor()+20
+        self.goto(self.xcor(),new_y)
+
+    def move_down(self):
+        new_y = self.ycor()-20
+        self.goto(self.xcor(),new_y)
+
+
+#scoreboard.py
+
+from turtle import Turtle
+
+class Scoreboard(Turtle):
+
+    def __init__(self):
+        super().__init__()
+        self.color("white")
+        self.penup()
+        self.hideturtle()
+        self.r_score=0
+        self.l_score=0
+
+    def update_score(self):
+        self.clear()
+        self.goto(100,200)
+        self.write(self.r_score,align="center",font=("Courier",50,"normal"))
+        self.goto(-100,200)
+        self.write(self.l_score,align="center",font=("Courier",50,"normal"))
+
+    def r_increase(self):
+        self.r_score +=1
+
+    def l_increase(self):
+        self.l_score +=1
