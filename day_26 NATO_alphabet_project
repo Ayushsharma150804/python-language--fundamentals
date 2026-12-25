@@ -1,0 +1,92 @@
+#how to use pandas and now terms like dictonary compression
+import pandas
+
+dict = {
+    "student":["ayush","shivam","himanshu"],
+    "score":[92,90,95]
+}
+
+student_data_frame = pandas.DataFrame(dict)
+print(student_data_frame)
+
+#loop through a dataframe
+
+for (key, value) in student_data_frame.items():
+    print(key)
+    print(value)
+
+#loop through rows of dataframe
+for (index, row) in student_data_frame.iterrows():
+    # print(row)
+    # print(index)
+    if row["student"] == "ayush":
+        print(row["score"])
+    if index == 0:
+        print(row["student"])
+
+    if row["student"] == "ayush":
+        print(index)
+
+#concepts use
+file1 = [3,6,5,8,33,12,7,4,72,2,42,13]
+file2 = [3,6,13,5,89,12,3,33,34,1,344,42]
+
+for num1 in file1:
+    #list comprehension = [list_ele for item in list if test]
+    result = [num2 for num2 in file2 if num1 == num2]
+
+#dictionary compression - dict_name = {key:value for item in list/dict/tuple if test}
+student = ["ayush","shivam","himanshu","mahi","shekhar"]
+import random
+student_marks = {students:random.randint(1,100) for students in student }
+student_70 = {students:student_marks[students] for students in student if student_marks[students]>59}
+student_70 = {students:student_marks[students] for students in student if student_marks[students]>69}
+student_80 = {students:score for (students,score) in student.items() if score>=80}
+or_student_80 = {students:score for (students,score) in student_marks.items() if score>=80}  #.items() can store the list inside tuple which contain (key,value) as tuple
+
+sentence = "What is the Airspeed Velocity of an Unladen Swallow?"
+#word = sentence.split()      # .split() it convert the sentence into list of words
+
+resultt = {item:len(item) for item in sentence.split()}
+
+#nato_phonetic_alphabet.csv
+letter,code
+A,Alfa
+B,Bravo
+C,Charlie
+D,Delta
+E,Echo
+F,Foxtrot
+G,Golf
+H,Hotel
+I,India
+J,Juliet
+K,Kilo
+L,Lima
+M,Mike
+N,November
+O,Oscar
+P,Papa
+Q,Quebec
+R,Romeo
+S,Sierra
+T,Tango
+U,Uniform
+V,Victor
+W,Whiskey
+X,X-ray
+Y,Yankee
+Z,Zulu
+  
+#NATO.py
+import pandas
+
+nato_alphabet = pandas.read_csv("nato_phonetic_alphabet.csv")
+print(nato_alphabet)
+dict_nato = { row.letter:row.code for (index, row) in nato_alphabet.iterrows()}
+print(dict_nato)
+
+name = input("enter the name").upper()
+
+output_list = [dict_nato[letter] for letter in name]
+print(output_list)
