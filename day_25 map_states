@@ -1,0 +1,144 @@
+#pri starting concept
+# with open("weather_data.csv") as weather_data:
+#     data = weather_data.readlines()
+#     print(data)
+
+# import csv
+#
+# with open("weather_data.csv") as weather_data:
+#
+#     # data = csv.reader(weather_data)   #print each row in list format
+#     # for row in data:
+#     #     print(row)
+#
+#     temperature = []
+#     temp = csv.reader(weather_data)
+#     for roww in temp:
+#         if roww[1] != "temp":
+#             temperature.append(int(roww[1]))
+#
+#     print(temperature)
+
+import pandas
+
+
+data = pandas.read_csv("weather_data.csv")
+print(data)
+
+
+#squrell finder from filter
+
+import pandas
+
+# data =pandas.read_csv("weather_data.csv")
+# print(data)
+# print(type(data))
+#
+# data_dict = data.to_dict()
+# print(data_dict)
+# print(type(data_dict))
+#
+# data_list = data['temp'].to_list()
+# print(data_list)
+# print(type(data_list))
+#
+# average = sum(data_list)/len(data_list)
+# print(average)
+#
+# print(data["temp"].mean())
+# print(data["temp"].max())
+# print(data["condition"])
+# print(data.condition)
+#
+# print(data[data.day == "Monday"])
+# print(data["day"][data.temp == data["temp"].max()])
+#
+# monday = data[data.day == "Monday"]
+# print(monday)
+# mon_temp = monday.temp
+# print(mon_temp)
+# mon_feren = mon_temp * 9/5 + 32
+# print(mon_feren)
+
+##create a dataframe from scratch
+
+# stu_dict = {
+#     "student": ["ayush","shivam","himanshu"],
+#     "score":[89,84,86]
+# }
+#
+# student_list = pandas.DataFrame(stu_dict)
+# print(student_list)
+#
+# student_list.to_csv("new_data.csv")
+
+#from squirrel data
+
+data = pandas.read_csv("Central_Park_Squirrel.csv")
+data_color = data["Primary Fur Color"]
+print(data_color)
+
+Grey_num = 0
+Cinnamon_num =0
+Black_num = 0
+
+for color in data_color:
+    if color == "Gray":
+        Grey_num += 1
+    elif color == "Cinnamon":
+        Cinnamon_num += 1
+    elif color == "Black":
+        Black_num += 1
+
+dict_color = {
+    "Fur color":["Gray","Cinnamon","Black"],
+    "numbers":[Grey_num,Cinnamon_num,Black_num]
+}
+
+print(dict_color)
+
+color_list =pandas.DataFrame(dict_color)
+color_list.to_csv("colored_squirrel.csv")
+
+#states_main.py
+import turtle
+import pandas
+
+screen = turtle.Screen()
+screen.title("India States Game")
+image = "map_of_India.gif"
+screen.addshape(image)
+turtle.shape(image)
+
+guess_state =[]
+
+
+
+data =pandas.read_csv("states_data.csv")
+
+all_states= data.state.to_list()
+while len(guess_state) <= 36:
+    answer_state = screen.textinput(title=f"{len(guess_state)}/36",
+                                   prompt="What's another state name?").title()
+    if answer_state == "Exit":
+        missing_state = [data for data in all_states if data not in guess_state]
+        missing_data=pandas.DataFrame(missing_state)
+        missing_data.to_csv("missing_data.csv")
+        break
+
+    if answer_state in all_states:
+        guess_state.append(answer_state)
+        t = turtle.Turtle()
+        t.hideturtle()
+        t.penup()
+        data_state = data[data.state == answer_state]
+        t.color("black")
+        t.goto(data_state.x.item(), data_state.y.item())
+        t.write(data_state.state.item())
+
+screen.exitonclick()
+
+
+
+
+
